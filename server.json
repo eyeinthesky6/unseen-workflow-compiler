@@ -3,7 +3,7 @@
   "name": "io.github.eyeinthesky6/unseen-workflow-compiler",
   "title": "Unseen Workflow Compiler",
   "description": "Compile SOPs, policies, and playbooks into source-grounded visual flowcharts (SVG, Mermaid, JSON).",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "repository": {
     "url": "https://github.com/eyeinthesky6/unseen-workflow-compiler",
     "source": "github"
@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://unseendocs.in/mcp"
+      "url": "https://unseendocs.in/mcp/oauth"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "mcpServers": {
     "unseen": {
       "type": "http",
-      "url": "https://unseendocs.in/mcp"
+      "url": "https://unseendocs.in/mcp/oauth"
     }
   }
 }
