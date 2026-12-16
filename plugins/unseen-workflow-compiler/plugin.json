@@ -1,15 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unseen-workflow-compiler",
-  "version": "0.1.0",
-  "description": "Source-grounded workflow intelligence for SOPs, policies, spreadsheets, playbooks, and multi-document business processes.",
+  "version": "0.1.10",
+  "description": "Turn SOPs, policies and spreadsheets into editable flowcharts with source references.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "author": {
-    "name": "Unseen Docs"
+    "name": "Six Ideas Technology Pvt Limited"
   },
   "homepage": "https://unseendocs.in/agents",
-  "repository": "https://github.com/eyeinthesky6/unseen",
+  "repository": "https://github.com/eyeinthesky6/unseen-workflow-compiler",
   "license": "ISC",
   "keywords": [
     "workflow",
@@ -25,11 +25,14 @@
     "com.openai": {
       "interface": {
         "displayName": "Unseen Workflow Compiler",
-        "shortDescription": "Turn messy SOPs, policies, and spreadsheets into source-grounded flowcharts.",
-        "longDescription": "Compiles operational documents, SOPs, compliance policies, and playbooks into publication-ready visual flowcharts with verbatim source citations, deterministic $0 connector autofix, and bundled AI Enhance verification.",
-        "developerName": "Unseen Docs",
+        "shortDescription": "Editable flowcharts with source references",
+        "longDescription": "Turn SOPs, policies and spreadsheets into editable flowcharts with source references. Check each route against the original document. A host-prepared spec uses zero Unseen credits. Hosted AI generation requires explicit approval.",
+        "developerName": "Six Ideas Technology Pvt Limited",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://unseendocs.in",
         "privacyPolicyURL": "https://unseendocs.in/privacy",
         "termsOfServiceURL": "https://unseendocs.in/terms",

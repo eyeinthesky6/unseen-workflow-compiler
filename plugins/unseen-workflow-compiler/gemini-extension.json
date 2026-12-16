@@ -1,5 +1,11 @@
 {
   "name": "unseen-workflow-compiler",
-  "version": "0.1.0",
-  "description": "Prepare source-grounded workflow evidence, identify process gaps, and use the Unseen compiler connector when available."
+  "version": "1.0.2",
+  "description": "Turn SOPs, policies, runbooks, and spreadsheets into source-grounded flowcharts with verbatim citations, SVG, Mermaid, Excalidraw, and 1-click Unseen Studio links.",
+  "contextFileName": "skills/unseen-workflow-compiler/SKILL.md",
+  "mcpServers": {
+    "unseen": {
+      "httpUrl": "https://unseendocs.in/mcp/oauth"
+    }
+  }
 }

@@ -1,93 +1,58 @@
-# Unseen MCP Server (`unseen-mcp`)
+# Unseen Workflow Compiler
 
 <!-- mcp-name: io.github.eyeinthesky6/unseen-workflow-compiler -->
 
-The official [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for **Unseen** ([unseendocs.in](https://unseendocs.in)).
+[Unseen](https://unseendocs.in/) turns SOPs, policies and spreadsheets into editable flowcharts with source references. Check who approves a request, where each decision leads and what happens when a condition fails. Review the result against the original procedure before using it.
 
-Turn messy operational documents, standard operating procedures (SOPs), incident playbooks, spreadsheets, and business communications into faithful, source-grounded visual workflows directly inside Claude Desktop, Cursor, Zed, Windsurf, or any MCP-compatible agent.
+[See an invoice approval example](https://unseendocs.in/tools/sop-to-flowchart) · [Open Studio](https://unseendocs.in/studio) · [Agent setup](https://unseendocs.in/agents)
 
----
+## Connect your assistant
 
-## Capabilities
+Add **Unseen** as a remote MCP server using Streamable HTTP and OAuth. Use this URL and complete the browser sign-in.
 
-The `unseen-mcp` server provides 3 primary tools:
-
-1. **`compile_workflow`**:
-   Compiles raw text, SOPs, or multi-page documents into a structured, verifiable `VisualSpec` workflow graph, accompanied by production-ready SVG and Mermaid syntax.
-   - Arguments: `content` (string, required), `title` (string, optional).
-2. **`revise_workflow`**:
-   Applies focused revisions or node additions/modifications to an existing workflow graph while preserving citation integrity.
-   - Arguments: `visualSpec` (object, required), `instructions` (string, required).
-3. **`get_workflow`**:
-   Retrieves the full structured representation of an existing visual artifact by its ID.
-   - Arguments: `id` (string, required).
-
----
-
-## Claude Desktop Configuration
-
-Add the following to your `claude_desktop_config.json`:
-
-- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
-
-```json
-{
-  "mcpServers": {
-    "unseen": {
-      "command": "npx",
-      "args": ["-y", "unseen-mcp"],
-      "env": {
-        "OPENROUTER_API_KEY": "sk-or-v1-your-openrouter-key",
-        "TYPESAFE_API_KEY": "your-optional-typesafe-key"
-      }
-    }
-  }
-}
+```text
+https://unseendocs.in/mcp/oauth
 ```
 
----
+For Codex, run
 
-## Cursor IDE Configuration
-
-In Cursor Settings -> **Features** -> **MCP**:
-1. Click **+ Add New MCP Server**.
-2. Name: `unseen`
-3. Type: `command`
-4. Command: `npx -y unseen-mcp`
-5. Add environment variables:
-   - `OPENROUTER_API_KEY`: Your OpenRouter API key
-
----
-
-## Environment Variables
-
-| Variable | Description | Required? |
-| :--- | :--- | :--- |
-| `OPENROUTER_API_KEY` | OpenRouter API key for LLM-assisted document compilation | Recommended for rich natural language compilation (falls back to deterministic heuristics if absent) |
-| `TYPESAFE_API_KEY` | TypeSafe API key for Jev semantic audits and missing branch recovery | Optional |
-
----
-
-## Running Locally
-
-To run the stdio server directly from the command line:
-
-```bash
-npx -y unseen-mcp
+```sh
+codex mcp add unseen --url https://unseendocs.in/mcp/oauth
+codex mcp login unseen
 ```
 
-Or build from source in the `unseen` repository:
-```bash
-git clone https://github.com/eyeinthesky6/unseen.git
-cd unseen
-npm install
-npm run build:mcp
-node dist-mcp/index.cjs
+For Claude Code, run
+
+```sh
+claude mcp add --transport http unseen https://unseendocs.in/mcp/oauth
 ```
 
----
+The hosted connection needs no local package or provider API key. Keep passwords, codes and tokens out of chat. Use `tools/list` to verify the connection and get current argument schemas. The [server card](https://unseendocs.in/.well-known/mcp.json) and [agent reference](https://unseendocs.in/llms-full.txt) are available without signing in.
 
-## License
+## Try a procedure
 
-MIT © [Unseen](https://unseendocs.in)
+> Map this procedure as an editable flowchart. A coordinator checks each request. Return incomplete requests to the applicant. Send complete requests to the manager for approval. Keep the source for each step and show me both routes. Prepare the diagram yourself and use Unseen to render it.
+
+The assistant prepares a cited VisualSpec and calls `compile_workflow({ spec })`. This uses **zero Unseen credits**. Your assistant's own usage terms still apply. Only when the user explicitly approves hosted generation may the assistant send `text` or `sources` without a spec and set `confirmServerAi: true`. That uses one free generation or 10 credits. Keep the source references and warnings with the diagram.
+
+## Hosted OAuth tools
+
+| Tool | What it does |
+| --- | --- |
+| `compile_workflow` | Render a prepared workflow or generate one with approval. |
+| `detect_workflows` | Find candidate procedures when the user requests a scan. |
+| `revise_workflow` | Apply an edit to a supplied spec using an instruction. |
+| `autofix_workflow` | Repair connectors in a supplied diagram. |
+| `enhance_workflow` | Request optional AI review with user confirmation. |
+| `get_workflow` | Retrieve a workflow by ID. |
+| `list_workflows` | Find saved visuals in the signed-in account. |
+| `save_workflow` | Save a visual to that account. |
+| `export_workflow` | Export a visual in a supported format. |
+| `share_workflow` | Create a share link when authorized. |
+| `revoke_workflow_share` | Disable an existing share link. |
+| `get_account_status` | Check account allowance and connection status. |
+| `send_feedback` | Submit feedback when requested. |
+
+## License and publisher
+
+The connector and skill use the [ISC license](LICENSE). The older standalone `unseen-mcp` runtime retains its [MIT license](LICENSE-runtime). Its local commands and tools differ from the hosted service. Unseen is built by [Six Ideas Technology Pvt Limited](https://unseendocs.in/contact). See the [service terms](https://unseendocs.in/terms) for hosted use.

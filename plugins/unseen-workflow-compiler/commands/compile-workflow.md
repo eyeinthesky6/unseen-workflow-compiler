@@ -1,6 +1,5 @@
 ---
-description: Turn supplied SOPs, policies, playbooks, or spreadsheets into a source-grounded visual flowchart.
+description: Turn a procedure into an editable flowchart with source references.
 ---
 
-Extract the step-by-step procedure from the user's supplied documents or workspace files with verbatim citations, and compile it into an Unseen workflow visual using the unseen:compile_workflow tool.
-Output the Mermaid preview and the 1-click Unseen Studio handshake URL.
+Follow the Unseen Workflow Compiler skill. Prepare a cited VisualSpec and call `compile_workflow({ spec })` for zero Unseen credits. Preserve warnings and show the diagram. Ask before using hosted AI generation.

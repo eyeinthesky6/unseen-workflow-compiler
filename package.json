@@ -2,7 +2,7 @@
   "name": "unseen-mcp",
   "mcpName": "io.github.eyeinthesky6/unseen-workflow-compiler",
   "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server for Unseen - turn unstructured business documents, SOPs, and playbooks into source-grounded visual workflows.",
+  "description": "Legacy local runtime for Unseen Workflow Compiler. For the hosted OAuth connector see https://unseendocs.in/agents.",
   "type": "module",
   "bin": {
     "unseen-mcp": "bin/unseen-mcp.mjs"
@@ -12,7 +12,8 @@
     "bin",
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "LICENSE-runtime"
   ],
   "engines": {
     "node": ">=20.0.0"
@@ -36,8 +37,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eyeinthesky6/unseen.git",
-    "directory": "packages/unseen-mcp"
+    "url": "git+https://github.com/eyeinthesky6/unseen-workflow-compiler.git"
   },
-  "homepage": "https://unseendocs.in"
+  "homepage": "https://unseendocs.in/agents"
 }

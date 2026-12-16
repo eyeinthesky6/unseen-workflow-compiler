@@ -1,11 +1,11 @@
 {
   "name": "unseen-workflow-compiler",
-  "version": "0.1.0",
-  "description": "Source-grounded workflow intelligence for SOPs, policies, spreadsheets, playbooks, and multi-document business processes.",
+  "version": "0.1.10",
+  "description": "Turn SOPs, policies and spreadsheets into editable flowcharts with source references.",
   "author": {
-    "name": "Unseen"
+    "name": "Six Ideas Technology Pvt Limited"
   },
-  "repository": "https://github.com/eyeinthesky6/unseen",
+  "repository": "https://github.com/eyeinthesky6/unseen-workflow-compiler",
   "license": "ISC",
   "keywords": [
     "workflow",
